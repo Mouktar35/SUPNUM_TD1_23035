@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://td1_SOA.com/server"
+           xmlns:tns="http://td1_SOA.com/server"
+           elementFormDefault="qualified">
+
+  <!-- Type serveur -->
+  <xs:complexType name="ServerType">
+    <xs:sequence>
+      <xs:element name="id" type="xs:long" minOccurs="0"/>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="status" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Get all servers -->
+  <xs:element name="getServersRequest" type="xs:anyType"/>
+  <xs:element name="getServersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="server" type="tns:ServerType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Create server -->
+  <xs:element name="createServerRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="name" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="createServerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="server" type="tns:ServerType"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Rename -->
+  <xs:element name="renameServerRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="id" type="xs:long"/>
+        <xs:element name="newName" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="renameServerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="server" type="tns:ServerType"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Get status -->
+  <xs:element name="getStatusRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="id" type="xs:long"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getStatusResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="status" type="xs:boolean"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Start, Stop -->
+  <xs:element name="startServerRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="id" type="xs:long"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="startServerResponse" type="xs:anyType"/>
+
+  <xs:element name="stopServerRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="id" type="xs:long"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="stopServerResponse" type="xs:anyType"/>
+
+  <!-- Delete -->
+  <xs:element name="deleteServerRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="id" type="xs:long"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="deleteServerResponse" type="xs:anyType"/>
+
+</xs:schema>
